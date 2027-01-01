@@ -6,10 +6,15 @@ SH = 720
 TITLE = "ascii"
 init_window(SW,SH,TITLE)
 
-
+image_list = []
 background_color = BLACK
-image = load_image(f"video Images\scene00196.png")
-
+per = 5
+num = 0
+num_images = 65
+for i in range(num_images):
+    image_list.append(load_image(f"video Images\scene00{196+num}.png"))
+    print(f"video Images\scene00{str(196+num)}.png")
+    num += per
 
 
 def read_pixels(image:Image,px,py,per):
@@ -37,6 +42,7 @@ def convert_to_assci(list_pixels:list):
         current_shade = pixel[2].r+pixel[2].g+pixel[2].b
         if pixel[0] == 0:
             word +="\n"
+            word+="|"
         if current_shade <30:
             word += "  "
         elif current_shade >=30 and current_shade <100:
@@ -58,20 +64,14 @@ def convert_to_assci(list_pixels:list):
 
     return word
 image_drawing = []
-while not window_should_close():
-    mp = get_mouse_position()
-    begin_drawing()
-    clear_background(background_color)
 
 
-
-    # reads the pixels
-    if is_key_pressed(rl.KEY_S):
-        image_drawing = read_pixels(image,0,0,12)
-        print("done")
-    if is_key_pressed(rl.KEY_V):
-        with open(f"ascii images\image_ascci.txt","w") as f:
-            f.write(convert_to_assci(image_drawing))
-        print(f"Succesfully loaded: image")
-        close_window()
-    end_drawing()
+for i,image in enumerate(image_list):
+    image_drawing.append(read_pixels(image,0,0,12))
+    print(f"Image Converted To pixels {i}")
+# reads the pixels
+for i,image in enumerate(image_drawing):
+    with open(f"ascii images\image_ascci{i}.txt","w") as f:
+        f.write(convert_to_assci(image))
+    print(f"Succesfully loaded: image {i}")
+print("finished")
